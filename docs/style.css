@@ -1,0 +1,336 @@
+/*couleur de fond*/
+body {
+    background-color: bisque;
+    color: black;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/*ajustement du header*/
+.head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 40px;
+    background-color: bisque;
+}
+
+/*ajustement du logo et menu*/
+.left-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/*creation du logo*/
+.logo {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 0;
+}
+
+/*barre de recherche*/
+.recherche input {
+    width: 350px;
+    padding: 10px 14px;
+    border: 2px solid whitesmoke;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+/*creation des boutons mode dark  et sign it*/
+.mode-btn, .tab-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: lightyellow;
+    color: black;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/*Menu burger*/
+.ham-menu {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    cursor: pointer;
+    z-index: 30;
+    position: relative;
+}
+
+/*barre du bouton menu*/
+.ham-menu span {
+    height: 4px;
+    width: 100%;
+    background-color: black;
+    border-radius: 2px;
+}
+
+/*cache les barre de menu*/
+
+.ham-menu.active span {
+    visibility: hidden;
+}
+/*menu latérale*/
+.burger-menu {
+    background-color: lightblue;
+    height: 100vh;
+    width: 100%;
+    max-width: 300px;
+    position: fixed;
+    top: 0;
+    left: -300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 2.5rem;
+    transition: 0.3s ease;
+    z-index: 20;
+}
+
+/*ecriture*/
+
+.burger-menu a {
+    color: white;
+    text-decoration: none;
+    margin: 20px 0;
+    font-size: 1.5rem;
+    padding: 10px 30px;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+/*changement de couleur*/
+.burger-menu a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.burger-menu.active {
+    left: 0;
+}
+
+/*creation banniere*/
+
+.bannière {
+    width: 100%;
+    height: 400px;
+    display: block;
+    margin: 5px 0;
+    border-radius: 5px;
+    background-color: black;
+    overflow: hidden;
+}
+
+/*creation de la boite d'actualité ainsi que de son image et texte*/
+
+.actualité {
+    width: 100%;
+    margin: 20px 0;
+}
+
+.box {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: lightgoldenrodyellow;
+    border-radius: 10px;
+    box-shadow: black;
+}
+
+.image img {
+    width: 300px;
+    height: auto;
+    border-radius: 10px;
+    margin-right: 20px;
+}
+
+.text {
+    flex: 1;
+    text-align: left;
+}
+
+.text h2 {
+    margin-top: 0;
+    font-size: 24px;
+    color: black;
+}
+
+.text p {
+    font-size: 16px;
+    color: black;
+    line-height: 1.5;
+}
+
+.text ul {
+    padding-left: 20px;
+    color: black;
+    margin-top: 10px;
+}
+
+/*creation de la boite generale des cartes*/
+
+.carte-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/*ajustement des cartes*/
+
+.carte {
+    position: relative; 
+    flex: 1 1 calc(30% - 20px);
+    max-width: 300px;
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+/*effet sur carte*/
+
+.carte:hover {
+    transform: scale(1.05);
+}
+
+.carte img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 15px 15px 0 0;
+}
+
+/*description de la box en dessous de la carte (tabs :bonus annexe) */
+.carte-description {
+    opacity: 0;
+    max-height: 0;
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+    background-color: black;
+    color: white;
+    border-radius: 0 0 15px 15px;
+    overflow: hidden;
+    transition: opacity 0.5s ease, max-height 0.5s ease;
+}
+
+.carte-description.active {
+    opacity: 1;
+    max-height: 400px; 
+}
+
+.carte-description h2 {
+    margin-top: 0;
+    font-size: 24px;
+}
+
+.carte-description p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.carte.hidden{
+    display: none;
+}
+
+
+.carte:hover {
+    transform: scale(1.05);
+}
+
+/*dark mode*/
+.dark-mode {
+    background-color: black;
+    color: white;
+}
+
+.dark-mode .head {
+    background-color: black;
+}
+
+.dark-mode .mode-btn, .dark-mode .tab-btn {
+    background-color: white;
+    color: black;
+}
+
+.dark-mode .actualité .box {
+    background-color: gray;
+    color: white;
+}
+
+.dark-mode .text h2,
+.dark-mode .text p,
+.dark-mode .text ul,
+.dark-mode .text li {
+    color: white;
+}
+
+.dark-mode .ham-menu span {
+    height: 4px;
+    width: 100%;
+    background-color: white;
+    border-radius: 2px;
+}
+.dark-mode .burger-menu{
+    background-color: white;
+}
+.dark-mode .burger-menu a{
+    color:black;
+}
+
+.dark-mode .carte-description {
+    background-color: white;
+    color:black;
+}
+
+.dark-mode .footer {
+    color: white;
+    background-color: gray;
+}
+
+/*création du footer*/
+ .footer{
+     padding: 30px  5px;
+    margin: 5px;
+    border-radius: 5px;
+    text-decoration: none;
+    background-color:antiquewhite;
+ }
+/*ajustement de la taille des ecriture du texte zone*/
+ .text-zone p{
+    font-size: 1.2rem;
+ }
+
+ .text-zone h1 {
+    font-size: 1.2rem; /*ajuste la taille des polices relativement*/
+ }
+
+ .ul li {
+    font-size: 1.2rem;
+ }
+
+ .h2{
+    font-size: 1.2rem;
+ }
+
+ .h3{
+    font-size: 2rem;
+ }
+
+
+
